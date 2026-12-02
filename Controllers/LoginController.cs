@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -100,7 +100,7 @@ namespace Wezen_Backend.Controllers
                 {
                     return StatusCode(404, "Hibás  jelszó.");
                 }
-                return StatusCode(200, "Sikeres Bejelentkezes");
+                return StatusCode(200, new { result = "Sikeres Bejelentkezes", id = user.Id });
             }
             catch (Exception ex)
             {
@@ -140,7 +140,7 @@ namespace Wezen_Backend.Controllers
                     return StatusCode(404, "A keresett user ne talalhato");
 
                 }
-                return StatusCode(200, "A keresett user megtalalva.");
+                return StatusCode(200, new { result = "A keresett user megtalalva.", User = user });
             }
             catch (Exception ex)
             {
